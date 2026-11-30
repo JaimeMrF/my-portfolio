@@ -1,4 +1,4 @@
-function ProjectCard({ img, title, description, link }) {
+function ProjectCard({ img, title, description, link, linkLabel = 'Ver proyecto' }) {
   if (!img && !title && !description && !link) return null
 
   return (
@@ -19,7 +19,7 @@ function ProjectCard({ img, title, description, link }) {
           {description && <p className="project-card-description text-sm leading-relaxed flex-1">{description}</p>}
           {link && (
             <a href={link} target="_blank" rel="noopener noreferrer" className="project-card-link inline-flex items-center gap-1.5 w-fit">
-              Ver proyecto
+              {linkLabel}
               <svg className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M5 12h14M13 6l6 6-6 6" />
               </svg>
